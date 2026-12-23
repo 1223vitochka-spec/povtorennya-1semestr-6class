@@ -1,0 +1,2293 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Новорічний математичний квест — 6 клас</title>
+  <!-- Етикетка / прев'ю посилання (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Новорічний математичний квест — 6 клас" />
+  <meta property="og:description" content="3 локації, 27 завдань, кодові слова та чарівна скриня." />
+  <meta property="og:image" content="https://1223vitochka-spec.github.io/povtorennya-1semestr-6class/555.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Новорічний математичний квест — 6 клас" />
+  <meta name="twitter:description" content="3 локації, 27 завдань, кодові слова та чарівна скриня." />
+  <meta name="twitter:image" content="https://1223vitochka-spec.github.io/povtorennya-1semestr-6class/555.jpg" />
+
+  <link rel="icon" href="555.jpg" />
+
+  <style>
+    :root {
+      --blue: #0D47A1;
+      --blue-dark: #072963;
+      --blue-light: #1976D2;
+      --orange: #FF9800;
+      --orange-dark: #E65100;
+      --gold: #FFD54F;
+      --gold-dark: #FBC02D;
+      --green: #2E7D32;
+      --red: #C62828;
+      --surface: rgba(255, 255, 255, 0.96);
+      --text: #0f172a;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1565C0 0%, #0D47A1 45%, #061b40 100%);
+      color: #ffffff;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Фоновий легкий сніг */
+    .snowflakes {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .snowflake {
+      position: absolute;
+      top: -10%;
+      color: rgba(255, 255, 255, 0.72);
+      user-select: none;
+      animation: fall linear infinite;
+      text-shadow: 0 0 6px rgba(255,255,255,0.6);
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.9; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0.2; }
+    }
+
+    /* Повноекранний святковий снігопад після відкриття скрині */
+    #victorySnowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 150;
+      display: none;
+    }
+    #victorySnowCanvas.active {
+      display: block;
+    }
+
+    /* Верхня панель */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 18px;
+      background: rgba(7, 41, 99, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--gold);
+    }
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 213, 79, 0.45);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 15px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-orange {
+      background: linear-gradient(180deg, #FFB74D, var(--orange));
+      color: #1f1300;
+      box-shadow: 0 4px 0 var(--orange-dark);
+    }
+    .btn-orange:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .btn-blue {
+      background: linear-gradient(180deg, #2196F3, var(--blue-light));
+      color: #fff;
+      box-shadow: 0 4px 0 var(--blue-dark);
+    }
+    .btn-blue:hover { transform: translateY(-1px); }
+    .btn-danger {
+      background: linear-gradient(180deg, #ef5350, var(--red));
+      color: #fff;
+      box-shadow: 0 4px 0 #7f0000;
+    }
+    .btn-gold {
+      background: linear-gradient(180deg, #FFE082, var(--gold-dark));
+      color: #1f1600;
+      box-shadow: 0 4px 0 #b28704;
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.24); }
+    .btn-editor-active {
+      background: #00E676 !important;
+      color: #062b16 !important;
+      box-shadow: 0 0 14px rgba(0, 230, 118, 0.7) !important;
+    }
+
+    /* Формули дробів */
+    .math-frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      line-height: 1.12;
+      margin: 0 3px;
+      font-size: 0.94em;
+    }
+    .math-frac .num {
+      border-bottom: 1.8px solid currentColor;
+      padding: 0 4px 1px;
+    }
+    .math-frac .den {
+      padding: 1px 4px 0;
+    }
+    .math-mix {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      vertical-align: middle;
+      margin: 0 2px;
+    }
+
+    /* Головний контейнер */
+    .app-wrap {
+      position: relative;
+      z-index: 5;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 18px;
+      align-items: start;
+    }
+    .app-wrap.no-sidebar {
+      grid-template-columns: 1fr;
+      max-width: 1240px;
+    }
+
+    .scene-card {
+      background: rgba(7, 41, 99, 0.65);
+      border: 2px solid rgba(255, 213, 79, 0.55);
+      border-radius: 20px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+    }
+    .scene-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding: 0 4px;
+    }
+    .scene-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .scene-hint {
+      font-size: 0.84rem;
+      color: #e3f2fd;
+      opacity: 0.92;
+    }
+
+    .scene-stage {
+      position: relative;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0a2e6d;
+      aspect-ratio: 16 / 9;
+      user-select: none;
+    }
+    .scene-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .img-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: radial-gradient(circle, #1976D2, #0D47A1 70%, #072963);
+      color: #fff;
+      font-size: 1rem;
+      pointer-events: none;
+    }
+    .img-fallback strong { color: var(--gold); font-size: 1.25rem; margin-bottom: 8px; }
+
+    /* Інтерактивні зони */
+    .hotspot {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+      z-index: 10;
+    }
+
+    /* Двері та скриня на головній */
+    .hotspot.door,
+    .hotspot.chest {
+      border-radius: 16px;
+      border: 3px solid transparent;
+      background: rgba(255, 152, 0, 0);
+    }
+    .hotspot.door .door-badge,
+    .hotspot.chest .door-badge {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all 0.22s ease;
+      background: rgba(7, 41, 99, 0.94);
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+      pointer-events: none;
+    }
+    .hotspot.door:hover,
+    .hotspot.door:focus-visible,
+    .hotspot.chest:hover,
+    .hotspot.chest:focus-visible {
+      border-color: var(--gold);
+      background: rgba(255, 152, 0, 0.24);
+      box-shadow: 0 0 26px rgba(255, 213, 79, 0.9), inset 0 0 18px rgba(255, 152, 0, 0.35);
+    }
+    .hotspot.door:hover .door-badge,
+    .hotspot.chest:hover .door-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hotspot.door.locked,
+    .hotspot.chest.locked {
+      background: rgba(0, 0, 0, 0.34);
+      border: 2px dashed rgba(255, 213, 79, 0.72);
+    }
+    .hotspot.chest.ready {
+      border: 3px solid var(--gold);
+      background: rgba(255, 213, 79, 0.22);
+      animation: glowChest 1.8s infinite ease-in-out;
+    }
+    @keyframes glowChest {
+      0%, 100% { box-shadow: 0 0 18px rgba(255, 213, 79, 0.65); }
+      50% { box-shadow: 0 0 38px rgba(255, 152, 0, 1); }
+    }
+    .lock-icon {
+      font-size: clamp(1.7rem, 3.6vw, 2.7rem);
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.75));
+      animation: pulseLock 2.4s infinite ease-in-out;
+    }
+    @keyframes pulseLock {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .door-unlocked-tag {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: var(--green);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid #a5d6a7;
+    }
+
+    /* Об'єкти-завдання на локаціях */
+    .hotspot.task {
+      width: clamp(38px, 4.6vw, 54px);
+      height: clamp(38px, 4.6vw, 54px);
+      border: 2px solid transparent;
+      background: rgba(255, 213, 79, 0.04);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+    .hotspot.task:hover,
+    .hotspot.task:focus-visible {
+      border-color: var(--gold);
+      background: rgba(255, 152, 0, 0.35);
+      box-shadow: 0 0 22px rgba(255, 213, 79, 0.95);
+      transform: translate(-50%, -50%) scale(1.16);
+    }
+    .hotspot.task.solved {
+      background: rgba(46, 125, 50, 0.88);
+      border: 2px solid #a5d6a7;
+      box-shadow: 0 0 14px rgba(102, 187, 106, 0.7);
+      opacity: 0.95;
+    }
+    .hotspot.task.solved::after {
+      content: "✓";
+      font-size: 1.35rem;
+      color: #fff;
+      font-weight: 900;
+    }
+    .hotspot.task.failed {
+      background: rgba(198, 40, 40, 0.88);
+      border: 2px solid #ef9a9a;
+      box-shadow: 0 0 14px rgba(239, 83, 80, 0.7);
+      opacity: 0.92;
+      cursor: not-allowed;
+    }
+    .hotspot.task.failed::after {
+      content: "✗";
+      font-size: 1.35rem;
+      color: #fff;
+      font-weight: 900;
+    }
+
+    /* Режим редактора (лише ?teacher=1) */
+    .editor-active .hotspot {
+      opacity: 1 !important;
+      border: 2px dashed #00E676 !important;
+      background: rgba(0, 230, 118, 0.25) !important;
+      cursor: grab !important;
+      box-shadow: 0 0 14px rgba(0, 230, 118, 0.75) !important;
+    }
+    .editor-active .hotspot:active {
+      cursor: grabbing !important;
+    }
+    .editor-active .hotspot .editor-label {
+      display: block;
+    }
+    .editor-label {
+      display: none;
+      position: absolute;
+      bottom: 105%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #062b16;
+      color: #00E676;
+      border: 1px solid #00E676;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .editor-panel {
+      margin-top: 10px;
+      background: rgba(6, 43, 22, 0.92);
+      border: 2px solid #00E676;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+    .editor-panel.visible { display: flex; }
+
+    /* Права бічна панель */
+    .sidebar {
+      background: rgba(7, 41, 99, 0.88);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sidebar h3 {
+      color: var(--gold);
+      font-size: 1rem;
+      text-align: center;
+    }
+    .letters-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+    }
+    .letter-box {
+      width: 34px;
+      height: 40px;
+      border-radius: 10px;
+      border: 2px solid rgba(255, 213, 79, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--gold);
+      transition: all 0.25s ease;
+    }
+    .letter-box.revealed {
+      background: linear-gradient(180deg, #FFB74D, var(--orange));
+      color: #1f1300;
+      border-color: #fff;
+      box-shadow: 0 4px 12px rgba(255, 152, 0, 0.45);
+      transform: scale(1.05);
+    }
+    .word-complete-banner {
+      background: rgba(46, 125, 50, 0.28);
+      border: 1px solid #81c784;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      font-size: 0.86rem;
+      line-height: 1.4;
+    }
+    .location-progress-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      padding-top: 12px;
+    }
+    .loc-chip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,0.08);
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+    }
+    .loc-chip.done {
+      border: 1px solid #81c784;
+      background: rgba(46, 125, 50, 0.25);
+    }
+
+    /* Модальні вікна */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 17, 42, 0.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 640px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 22px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      padding: 24px;
+      animation: popIn 0.24s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.92) translateY(12px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .modal-card h2 {
+      color: var(--blue);
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .modal-subtitle {
+      text-align: center;
+      color: #475569;
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-bottom: 5px;
+      font-size: 0.92rem;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .form-group input:focus {
+      border-color: var(--blue);
+    }
+
+    /* Картка завдання */
+    .task-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .badge-level {
+      background: #e3f2fd;
+      color: var(--blue);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+    .task-question {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+    .task-svg-wrap {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .task-svg-wrap svg {
+      max-width: 100%;
+      height: auto;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .feedback-box {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-align: center;
+      margin-bottom: 10px;
+      display: none;
+    }
+    .feedback-box.ok { display: block; background: #e8f5e9; color: var(--green); border: 1px solid #81c784; }
+    .feedback-box.err { display: block; background: #ffebee; color: var(--red); border: 1px solid #ef9a9a; }
+
+    /* Мотивуюче повідомлення */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 160;
+      background: linear-gradient(135deg, var(--orange), #FBC02D);
+      color: #1f1300;
+      border: 2px solid #fff;
+      border-radius: 16px;
+      padding: 12px 20px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+        /* Модальне вікно: Фінальний ребус */
+    .rebus-img-wrap {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .rebus-img-wrap img {
+      max-width: 100%;
+      max-height: 360px;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+    .rebus-words-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .rebus-word-input {
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 2px solid #94a3b8;
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue-dark);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .rebus-word-input:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.28);
+    }
+
+    /* Результати / Сертифікат */
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .result-stat {
+      background: #f1f5f9;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+    }
+    .result-stat .label { font-size: 0.8rem; color: #64748b; font-weight: 700; }
+    .result-stat .value { font-size: 1.45rem; font-weight: 900; color: var(--blue); margin-top: 2px; }
+    .grade-circle {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      margin: 10px auto 14px;
+      background: linear-gradient(180deg, #FFB74D, var(--orange));
+      border: 5px solid var(--blue);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #1f1300;
+      box-shadow: 0 8px 20px rgba(255, 152, 0, 0.35);
+    }
+    .grade-circle .num { font-size: 2.3rem; font-weight: 900; line-height: 1; }
+    .grade-circle .sub { font-size: 0.72rem; font-weight: 800; }
+    .codes-summary {
+      background: #e3f2fd;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 960px) {
+      .app-wrap { grid-template-columns: 1fr; }
+      .sidebar { order: 2; }
+    }
+    @media (max-width: 600px) {
+      .topbar { padding: 8px 10px; }
+      .brand { font-size: 0.92rem; }
+      .stat-pill { font-size: 0.78rem; padding: 4px 8px; }
+      .btn { padding: 7px 11px; font-size: 0.82rem; }
+      .result-grid { grid-template-columns: 1fr; }
+      .modal-card { padding: 18px; }
+      .letter-box { width: 30px; height: 36px; font-size: 1rem; }
+    }
+
+    @media print {
+      @page { size: A4 landscape; margin: 12mm; }
+      body { background: #fff !important; color: #000 !important; }
+      .topbar, .snowflakes, #victorySnowCanvas, .app-wrap, .toast { display: none !important; }
+      #resultModal {
+        display: flex !important;
+        position: static !important;
+        background: #fff !important;
+        padding: 0 !important;
+      }
+      #resultModal .modal-card {
+        max-width: 100% !important;
+        max-height: none !important;
+        box-shadow: none !important;
+        border: 6px double #0D47A1 !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Легкий фоновий сніг -->
+  <div class="snowflakes" id="snowflakes" aria-hidden="true"></div>
+  <!-- Повноекранний святковий снігопад після відкриття скрині -->
+  <canvas id="victorySnowCanvas"></canvas>
+
+  <!-- Верхня панель -->
+  <header class="topbar">
+    <div class="brand">
+      <span>🎄</span>
+      <span>Новорічний математичний квест (6 клас)</span>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill" title="Час гри">⏱ <span id="timerDisplay">00:00</span></div>
+      <div class="stat-pill" title="Набрані бали">⭐ <span id="scoreDisplay">0</span> / 27</div>
+      <div class="stat-pill" title="Виконано завдань">🧩 <span id="progressDisplay">0 / 27</span></div>
+      <button class="btn btn-ghost" id="btnToggleSound" type="button" title="Увімкнути/вимкнути звук">🔊 Звук</button>
+      <!-- Кнопка редактора прихована для учнів (з'являється лише з ?teacher=1) -->
+      <button class="btn btn-ghost" id="btnToggleEditor" type="button" style="display:none;">🛠 Налаштувати точки</button>
+      <button class="btn btn-danger" id="btnFinishEarly" type="button">⏹ Достроково завершити</button>
+    </div>
+  </header>
+
+  <!-- Основна робоча область -->
+  <main class="app-wrap no-sidebar" id="appWrap">
+    <section class="scene-card">
+      <div class="scene-header">
+        <div class="scene-title" id="sceneTitle">🏠 Головна зала — обери двері або скриню</div>
+        <div class="scene-hint" id="sceneHint">Наведи курсор на двері локації</div>
+      </div>
+
+      <div class="scene-stage" id="sceneStage">
+        <img id="sceneImg" src="1.png" alt="Сцена квесту" />
+        <div class="img-fallback" id="imgFallback" style="display:none;">
+          <strong>Зображення не знайдено</strong>
+          <p id="fallbackDesc">Переконайся, що файл <code>1.png</code> лежить поруч із <code>index.html</code>.</p>
+        </div>
+        <div id="hotspotsLayer"></div>
+      </div>
+
+      <!-- Панель редактора координат (лише для ?teacher=1) -->
+      <div class="editor-panel" id="editorPanel">
+        <div>
+          <strong>🛠 Режим вчителя:</strong> перетягуй зелені зони по картинці. Координати зберігаються автоматично!
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-gold" id="btnCopyCoords" type="button">📋 Скопіювати JSON</button>
+          <button class="btn btn-danger" id="btnResetCoords" type="button">↩ Скинути</button>
+          <button class="btn btn-blue" id="btnCloseEditor" type="button">Готово</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Права панель із зібраними літерами -->
+    <aside class="sidebar" id="sidebar" style="display:none;">
+      <h3 id="sidebarTitle">🔤 Зібрані літери</h3>
+      <div class="letters-grid" id="lettersGrid"></div>
+      <div class="word-complete-banner" id="wordStatusBanner">
+        Розв'язуй завдання, щоб збирати літери кодового слова!
+      </div>
+      <button class="btn btn-blue" id="btnBackHome" type="button" style="width:100%;">🚪 Повернутися на головну</button>
+      <div class="location-progress-list" id="locProgressList"></div>
+    </aside>
+  </main>
+
+  <!-- Мотивуюче повідомлення (тост) -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Модальне вікно: Реєстрація -->
+  <div class="modal-backdrop open" id="regModal">
+    <div class="modal-card">
+      <h2>🎄 Новорічний математичний квест</h2>
+      <p class="modal-subtitle">Для учнів 6 класу • 3 локації • 27 завдань • Скарбниця в скрині</p>
+      <div class="form-group">
+        <label for="studentName">Прізвище та Ім'я учня:</label>
+        <input type="text" id="studentName" placeholder="Наприклад: Шевченко Тарас" autocomplete="name" />
+      </div>
+      <div class="form-group">
+        <label for="studentClass">Клас:</label>
+        <input type="text" id="studentClass" value="" placeholder="Наприклад: 6-А" />
+      </div>
+      <button class="btn btn-orange" id="btnStartGame" type="button" style="width:100%; font-size:1.08rem; padding:13px;">
+        🚀 Почати пригоду
+      </button>
+      <p id="regError" style="color:#C62828; font-weight:700; text-align:center; margin-top:10px; display:none;">
+        Будь ласка, введи своє прізвище та ім'я!
+      </p>
+    </div>
+  </div>
+
+  <!-- Модальне вікно: Введення кодового слова для дверей або скрині -->
+  <div class="modal-backdrop" id="unlockModal">
+    <div class="modal-card" style="max-width:440px;">
+      <h2 id="unlockTitle">🔒 Двері замкнено</h2>
+      <p class="modal-subtitle" id="unlockSubtitle">Введи кодове слово, щоб відкрити доступ.</p>
+      <div class="form-group">
+        <label for="codeInput">Кодове слово:</label>
+        <input type="text" id="codeInput" placeholder="Введи слово..." style="text-transform:uppercase;" />
+      </div>
+      <div class="feedback-box" id="unlockFeedback"></div>
+      <div style="display:flex; gap:10px; justify-content:center;">
+        <button class="btn btn-orange" id="btnSubmitCode" type="button">🔓 Відкрити</button>
+        <button class="btn btn-blue" id="btnCancelUnlock" type="button">Скасувати</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальне вікно: Завдання -->
+  <div class="modal-backdrop" id="taskModal">
+    <div class="modal-card">
+      <div class="task-meta">
+        <span class="badge-level" id="taskLocationBadge">Локація 1</span>
+        <span class="badge-level" id="taskLevelBadge" style="background:#fff3e0; color:#e65100;">Рівень</span>
+      </div>
+      <div class="task-question" id="taskQuestion"></div>
+      <div class="task-svg-wrap" id="taskSvgWrap" style="display:none;"></div>
+      <div class="options-grid" id="optionsGrid"></div>
+      <div class="feedback-box" id="taskFeedback"></div>
+      <div style="display:flex; justify-content:flex-end;">
+        <button class="btn btn-blue" id="btnCloseTask" type="button">Закрити</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальне вікно: Підтвердження дострокового виходу -->
+  <div class="modal-backdrop" id="confirmExitModal">
+    <div class="modal-card" style="max-width:430px; text-align:center;">
+      <h2>⏹ Завершити квест?</h2>
+      <p class="modal-subtitle">Ти впевнений(-а), що хочеш завершити квест зараз? Ми покажемо твої бали та оцінку у 12-бальній системі.</p>
+      <div style="display:flex; gap:10px; justify-content:center;">
+        <button class="btn btn-danger" id="btnConfirmExitYes" type="button">Так, показати результат</button>
+        <button class="btn btn-blue" id="btnConfirmExitNo" type="button">Продовжити гру</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- Модальне вікно: Фінальний ребус (9.png) -->
+  <div class="modal-backdrop" id="rebusModal">
+    <div class="modal-card" style="max-width:760px;">
+      <h2>🧩 Фінальний ребус зі скрині!</h2>
+      <p class="modal-subtitle">Розгадай ребус і введи фразу по словах у поля нижче.</p>
+      <div class="rebus-img-wrap">
+        <img id="rebusImg" src="9.png" alt="Фінальний ребус" />
+        <p id="rebusImgFallback" style="display:none; color:#C62828; font-weight:700; padding:12px;">
+          Не знайдено файл <code>9.png</code> поруч із <code>index.html</code>.
+        </p>
+      </div>
+      <div class="rebus-words-grid" id="rebusInputs"></div>
+      <div class="feedback-box" id="rebusFeedback"></div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-orange" id="btnSubmitRebus" type="button">✅ Перевірити ребус</button>
+        <button class="btn btn-blue" id="btnCloseRebus" type="button">Закрити</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальне вікно: Привітання з перемогою (показується після відкриття скрині) -->
+  <div class="modal-backdrop" id="victoryModal">
+    <div class="modal-card" style="max-width:520px; text-align:center;">
+      <div style="font-size:4rem; margin-bottom:6px;">🎁✨</div>
+      <h2 style="font-size:1.75rem; color:#0D47A1;">Вітаємо з перемогою!</h2>
+      <p class="modal-subtitle" id="victoryText" style="font-size:1.05rem; color:#334155;">
+        Ти успішно відкрив(-ла) чарівну новорічну скриню та розгадав(-ла) усі математичні таємниці!
+      </p>
+      <button class="btn btn-orange" id="btnShowResults" type="button" style="font-size:1.08rem; padding:13px 26px;">
+        🏆 Переглянути бали та оцінку
+      </button>
+    </div>
+  </div>
+
+  <!-- Модальне вікно: Результати / Сертифікат -->
+  <div class="modal-backdrop" id="resultModal">
+    <div class="modal-card" style="max-width:680px; text-align:center;">
+      <h2 id="resultHeading">🏆 Сертифікат учасника квесту</h2>
+      <p class="modal-subtitle" id="resultStudentInfo"></p>
+
+      <div class="grade-circle">
+        <div class="num" id="resultGrade">12</div>
+        <div class="sub">з 12 балів</div>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-stat">
+          <div class="label">Кількість балів</div>
+          <div class="value" id="resultScore">0 / 27</div>
+        </div>
+        <div class="result-stat">
+          <div class="label">Витрачений час</div>
+          <div class="value" id="resultTime">00:00</div>
+        </div>
+      </div>
+
+      <div class="codes-summary" id="codesSummary"></div>
+
+      <div class="no-print" style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+        <button class="btn btn-gold" type="button" onclick="window.print()">🖨 Друкувати сертифікат (A4)</button>
+        <button class="btn btn-orange" id="btnRestartGame" type="button">🔄 Спробувати ще раз</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 0. ЗВУКОВИЙ РУШІЙ (Web Audio API — без зовнішніх файлів)
+     *************************************************************************/
+    const SoundFX = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function ensureContext() {
+        if (muted) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          ctx = new AudioCtx();
+        }
+        if (ctx.state === "suspended") {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function tone({ freq, endFreq, duration, type = "sine", gain = 0.12, delay = 0 }) {
+        const audioCtx = ensureContext();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const vol = audioCtx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+        }
+
+        vol.gain.setValueAtTime(0.0001, now);
+        vol.gain.exponentialRampToValueAtTime(gain, now + 0.015);
+        vol.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(vol);
+        vol.connect(audioCtx.destination);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      return {
+        click() {
+          tone({ freq: 560, endFreq: 380, duration: 0.06, type: "triangle", gain: 0.08 });
+        },
+        transition() {
+          tone({ freq: 340, endFreq: 680, duration: 0.16, type: "sine", gain: 0.09 });
+        },
+        locationChange() {
+          tone({ freq: 392, endFreq: 523, duration: 0.14, type: "triangle", gain: 0.1, delay: 0 });
+          tone({ freq: 523, endFreq: 659, duration: 0.22, type: "sine", gain: 0.11, delay: 0.11 });
+        },
+        correct() {
+          tone({ freq: 523.25, duration: 0.12, type: "triangle", gain: 0.12, delay: 0 });
+          tone({ freq: 659.25, duration: 0.12, type: "triangle", gain: 0.12, delay: 0.09 });
+          tone({ freq: 783.99, duration: 0.24, type: "sine", gain: 0.13, delay: 0.18 });
+        },
+        wrong() {
+          tone({ freq: 240, endFreq: 165, duration: 0.18, type: "sawtooth", gain: 0.08, delay: 0 });
+          tone({ freq: 175, endFreq: 120, duration: 0.22, type: "sawtooth", gain: 0.08, delay: 0.14 });
+        },
+        unlock() {
+          tone({ freq: 440, duration: 0.1, type: "triangle", gain: 0.11, delay: 0 });
+          tone({ freq: 554.37, duration: 0.1, type: "triangle", gain: 0.11, delay: 0.08 });
+          tone({ freq: 659.25, duration: 0.12, type: "triangle", gain: 0.12, delay: 0.16 });
+          tone({ freq: 880, duration: 0.3, type: "sine", gain: 0.13, delay: 0.25 });
+        },
+        victory() {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((n, i) => {
+            tone({ freq: n, duration: 0.22, type: "triangle", gain: 0.13, delay: i * 0.12 });
+          });
+        },
+        toggleMute() {
+          muted = !muted;
+          return muted;
+        },
+        isMuted() {
+          return muted;
+        }
+      };
+    })();
+
+    /*************************************************************************
+     * 1. ДАНІ КВЕСТУ: 6 КЛАС (27 завдань: 8 + 9 + 10)
+     *************************************************************************/
+    const TEACHER_MODE = new URLSearchParams(window.location.search).get("teacher") === "1";
+
+    function frac(num, den) {
+      return `<span class="math-frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+    }
+
+    function mix(whole, num, den) {
+      return `<span class="math-mix"><span>${whole}</span>${frac(num, den)}</span>`;
+    }
+
+    const LOCATIONS = {
+      1: {
+        id: 1,
+        name: "Локація 1: Числова майстерня",
+        image: "2.png",
+        word: "ВІДСОТОК", // 8 літер
+        unlockCode: null,
+        unlockHint: ""
+      },
+      2: {
+        id: 2,
+        name: "Локація 2: Пропорції та рух",
+        image: "3.png",
+        word: "ГЕОМЕТРІЯ", // 9 літер
+        unlockCode: "ВІДСОТОК",
+        unlockHint: "Щоб відкрити двері 2, введи кодове слово з Локації 1 (8 літер)."
+      },
+      3: {
+        id: 3,
+        name: "Локація 3: Фінальна експедиція",
+        image: "4.png",
+        word: "ТРИКУТНИКИ", // 10 літер
+        unlockCode: "ГЕОМЕТРІЯ",
+        unlockHint: "Щоб відкрити двері 3, введи кодове слово з Локації 2 (9 літер)."
+      }
+    };
+
+    const CHEST_CODE = "ТРИКУТНИКИ";
+    const REBUS_WORDS = ["АЛГЕБРА", "ТА", "ГЕОМЕТРІЯ", "ОСНОВИ", "МАТЕМАТИКИ", "І", "ПІЗНАННЯ"];
+
+    const MOTIVATION_MESSAGES = [
+      "🎅 Дід Мороз каже: пошукай уважніше!",
+      "❄️ Сніжинки ховають підказку зовсім поруч!",
+      "✨ Не здавайся, ти вже близько до математичного дива!",
+      "🎄 Спробуй навести курсор на новорічні прикраси та деталі!",
+      "🦌 Олені Санти бачать, що ти впораєшся!",
+      "⭐ Кожне натискання може привести до нової літери!",
+      "🎁 Математичний подарунок схований прямо на цій картинці!"
+    ];
+
+    /* Чисті inline SVG-схеми (#0D47A1 / #FF9800) */
+    function svgNumberRay(title, pointLabel, targetVal, minV, maxV, step, highlightSecond) {
+      const w = 460;
+      const h = 110;
+      const padL = 36;
+      const padR = 36;
+      const span = maxV - minV;
+      const xOf = (v) => padL + ((v - minV) / span) * (w - padL - padR);
+      let ticks = "";
+      for (let v = minV; v <= maxV + 0.0001; v += step) {
+        const vv = Math.round(v * 100) / 100;
+        const x = xOf(vv);
+        const isInt = Math.abs(vv - Math.round(vv)) < 0.001;
+        ticks += `<line x1="${x}" y1="${isInt ? 46 : 52}" x2="${x}" y2="${isInt ? 68 : 62}" stroke="#0D47A1" stroke-width="${isInt ? 2.4 : 1.4}" />`;
+        if (isInt || span <= 4) {
+          ticks += `<text x="${x}" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">${String(vv).replace(".", ",")}</text>`;
+        }
+      }
+      const px = xOf(targetVal);
+      let pts = `<circle cx="${px}" cy="57" r="7" fill="#FF9800" stroke="#0D47A1" stroke-width="2" />` +
+                `<text x="${px}" y="38" text-anchor="middle" font-size="15" font-weight="900" fill="#E65100">${pointLabel}</text>`;
+      if (highlightSecond) {
+        const qx = xOf(highlightSecond.val);
+        pts += `<circle cx="${qx}" cy="57" r="7" fill="#2E7D32" stroke="#0D47A1" stroke-width="2" />` +
+               `<text x="${qx}" y="38" text-anchor="middle" font-size="15" font-weight="900" fill="#2E7D32">${highlightSecond.label}</text>`;
+      }
+      return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">` +
+             `<text x="${w / 2}" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0D47A1">${title}</text>` +
+             `<line x1="20" y1="57" x2="${w - 18}" y2="57" stroke="#0D47A1" stroke-width="2.5" />` +
+             `<polygon points="${w - 18},52 ${w - 6},57 ${w - 18},62" fill="#0D47A1" />` +
+             ticks + pts + `</svg>`;
+    }
+
+    function svgRectPlusQuarterCircle(rectW, rectH, radius) {
+      return `<svg viewBox="0 0 380 175" width="380" height="175" xmlns="http://www.w3.org/2000/svg">` +
+             `<rect x="45" y="45" width="190" height="90" fill="#BBDEFB" stroke="#0D47A1" stroke-width="3" />` +
+             `<path d="M 235 135 L 325 135 A 90 90 0 0 0 235 45 Z" fill="#FFE0B2" stroke="#FF9800" stroke-width="3" />` +
+             `<line x1="235" y1="45" x2="235" y2="135" stroke="#0D47A1" stroke-width="2" stroke-dasharray="6,4" />` +
+             `<path d="M 235 123 L 247 123 L 247 135" fill="none" stroke="#FF9800" stroke-width="2" />` +
+             `<text x="140" y="158" text-anchor="middle" font-size="14" font-weight="800" fill="#0D47A1">${rectW} см</text>` +
+             `<text x="26" y="94" text-anchor="middle" font-size="14" font-weight="800" fill="#0D47A1">${rectH} см</text>` +
+             `<text x="280" y="158" text-anchor="middle" font-size="14" font-weight="800" fill="#E65100">r = ${radius} см</text>` +
+             `<text x="140" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="#0D47A1"></text>` +
+             `<text x="269" y="106" text-anchor="middle" font-size="13" font-weight="800" fill="#E65100"></text>` +
+             `<text x="190" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">π = 3</text>` +
+             `</svg>`;
+    }
+
+    const TASKS = [
+      /* ЛОКАЦІЯ 1: 8 завдань */
+      {
+        id: "t1_1", loc: 1, level: "Початковий",
+        q: "Порівняй раціональні числа: −3,5 і −2,8.",
+        hint: "Формат: -3,5 ? -2,8",
+        accept: ["-3,5<-2,8", "-3.5<-2.8", "-2,8>-3,5", "-2.8>-3.5"]
+      },
+      {
+        id: "t1_2", loc: 1, level: "Середній",
+        q: `Знайди найбільше число серед наведених: ${frac("−1", "2")}, −0,7, ${frac("−3", "4")}, −0,25.`,
+        hint: "Формат: -0,1",
+        accept: ["-0,25", "-0.25", "-1/4"]
+      },
+      {
+        id: "t1_3", loc: 1, level: "Початковий",
+        q: "Перетвори відсотки на десятковий дріб: 35% = ?",
+                accept: ["0,35", "0.35"]
+      },
+      {
+        id: "t1_4", loc: 1, level: "Початковий",
+        q: "Перетвори десятковий дріб на відсотки: 0,08 = ?",
+                accept: ["8%", "8"]
+      },
+      {
+        id: "t1_5", loc: 1, level: "Середній",
+        q: "Перетвори 125% на десятковий дріб:",
+               accept: ["1,25", "1.25"]
+      },
+      {
+        id: "t1_6", loc: 1, level: "Початковий",
+        q: "Знайди 20% від числа 150.",
+        hint: "Введи число",
+        accept: ["30"]
+      },
+      {
+        id: "t1_7", loc: 1, level: "Середній",
+        q: "Знайди число, якщо 15% цього числа дорівнюють 45.",
+        hint: "Введи число",
+        accept: ["300"]
+      },
+      {
+        id: "t1_8", loc: 1, level: "Середній",
+        q: "Яку координату має точка, що віддалена від A на координатному промені на 2 одиниці у від'ємному напрямі?",
+        svg: svgNumberRay("A", 2.5, 0, 4, 0.5),
+                accept: ["0,5", "0.5"]
+      },
+
+      /* ЛОКАЦІЯ 2: 9 завдань (включаючи перенесене t1_9) */
+      {
+        id: "t1_9", loc: 2, level: "Достатній",
+        q: "Знайди відстань між точками A і B на координатній прямій.",
+        svg: svgNumberRay("Точки A та B", "A", -2, -3, 3, 1, { label: "B", val: 2 }),
+        hint: "Введи число",
+        accept: ["4"]
+      },
+      {
+        id: "t2_1", loc: 2, level: "Початковий",
+        q: "Знайди невідомий член пропорції: x : 4 = 15 : 6.",
+        hint: "Введи число",
+        accept: ["10", "x=10"]
+      },
+      {
+        id: "t2_2", loc: 2, level: "Середній",
+        q: "За 3 кг мандаринів заплатили 180 грн. Скільки коштують 5 кг таких самих мандаринів?",
+                accept: ["300грн", "300"]
+      },
+      {
+        id: "t2_3", loc: 2, level: "Середній",
+        q: "4 ельфи пакують подарунки за 6 год. За скільки годин ту саму роботу виконають 8 ельфів?",
+                accept: ["3год", "3"]
+      },
+      {
+        id: "t2_4", loc: 2, level: "Достатній",
+        q: "6 робітників виконують роботу за 10 днів. Скільки потрібно робітників, щоб виконати її за 4 дні?",
+               accept: ["15робітників", "15"]
+      },
+      {
+        id: "t2_5", loc: 2, level: "Початковий",
+        q: "Автомобіль їхав зі швидкістю 60 км/год протягом 2,5 год. Яку відстань він проїхав?",
+                accept: ["150км", "150"]
+      },
+      {
+        id: "t2_6", loc: 2, level: "Середній",
+        q: "Два потяги виїхали назустріч один одному зі швидкостями 50 км/год і 70 км/год і зустрілися через 2 год. Яка була початкова відстань між ними?",
+                accept: ["240км", "240"]
+      },
+      {
+        id: "t2_7", loc: 2, level: "Достатній",
+        q: "Два пішоходи вийшли одночасно з однієї точки в протилежних напрямках зі швидкостями 4 км/год і 6 км/год. Яка відстань буде між ними через 3 год?",
+                accept: ["30км", "30"]
+      },
+      {
+        id: "t2_8", loc: 2, level: "Високий",
+        q: "Відстань між двома велосипедистами 16 км. Вони їдуть в одному напрямку зі швидкостями 12 км/год і 8 км/год (перший наздоганяє другого). Через скільки годин він його наздожене?",
+               accept: ["4год", "4"]
+      },
+
+      /* ЛОКАЦІЯ 3: 10 завдань */
+      {
+        id: "t3_1", loc: 3, level: "Початковий",
+        q: "Обчисли площу прямокутника зі сторонами a = 8 см і b = 5,5 см.",
+        hint: "Введи число без одиниць вимірювання",
+        accept: ["44см^2", "44см²", "44"]
+      },
+      {
+        id: "t3_2", loc: 3, level: "Середній",
+        q: "Периметр квадрата дорівнює 24 см. Знайди його площу.",
+        hint: "Введи число без одиниць вимірювання",
+        accept: ["36см^2", "36см²", "36"]
+      },
+      {
+        id: "t3_3", loc: 3, level: "Середній",
+        q: "Знайди площу круга радіусом r = 4 см. Вважайте, що π = 3.",
+        hint: "Введи число без одиниць вимірювання",
+        accept: ["48см^2", "48см²", "48"]
+      },
+      {
+        id: "t3_4", loc: 3, level: "Достатній",
+        q: "Діаметр круга дорівнює 6 см. Знайди площу цього круга (π = 3).",
+       hint: "Введи число без одиниць вимірювання",
+        accept: ["27см^2", "27см²", "27"]
+      },
+      {
+        id: "t3_5", loc: 3, level: "Високий",
+        q: `Знайди площу фігури, що складається з прямокутника 10×4 см та частини круга радіусом 4 см (π = 3).`,
+        svg: svgRectPlusQuarterCircle(10, 4, 4),
+        hint: "Введи число без одиниць вимірювання",
+        accept: ["52см^2", "52см²", "52"]
+      },
+      {
+        id: "t3_6", loc: 3, level: "Середній",
+        q: "З одного міста одночасно в одному напрямку виїхали дві машини зі швидкостями 80 км/год і 65 км/год. Яка відстань буде між ними через 2 год?",
+        hint: "Введи число без одиниць вимірювання",
+        accept: ["30км", "30"]
+      },
+      {
+        id: "t3_7", loc: 3, level: "Середній",
+        q: "Новорічна іграшка коштувала 200 грн, а потім подешевшала на 15%. Яка її нова ціна?",
+        hint: "Введи число без одиниць вимірювання",
+        accept: ["170грн", "170"]
+      },
+      {
+        id: "t3_8", loc: 3, level: "Середній",
+        q: "На координатному промені позначено точку A. Яке з наведених чисел є меншим за координату точки A?",
+        svg: svgNumberRay("Точка A", "A", -1.5, -3, 2, 1),
+                accept: ["-2,5", "-2.5"]
+      },
+      {
+        id: "t3_9", loc: 3, level: "Високий",
+        q: "Довжина прямокутника 10 м, а ширина на 20% менша за довжину. Знайди площу цього прямокутника.",
+        hint: "Введи число без одиниць вимірювання",
+        accept: ["80м^2", "80м²", "80"]
+      },
+      {
+        id: "t3_10", loc: 3, level: "Високий",
+        q: `Знайди площу фігури з прямокутника 8×2 см і частини круга радіусом 2 см (π = 3).`,
+        svg: svgRectPlusQuarterCircle(8, 2, 2),
+        hint: "Введи число без одиниць вимірювання",
+        accept: ["19см^2", "19см²", "19"]
+      }
+    ];
+
+    /*************************************************************************
+     * 2. КООРДИНАТИ ТОЧОК (двері + скриня + завдання: 8 + 9 + 10 = 27)
+     *************************************************************************/
+    const DEFAULT_COORDS = {
+      home: [
+        { id: "door_1", label: "Локація 1", x: 22, y: 58, w: 15, h: 36, loc: 1, kind: "door" },
+        { id: "door_2", label: "Локація 2", x: 56, y: 52, w: 12, h: 28, loc: 2, kind: "door" },
+        { id: "door_3", label: "Локація 3", x: 82, y: 60, w: 14, h: 34, loc: 3, kind: "door" },
+        { id: "chest",  label: "Скриня",    x: 52, y: 78, w: 20, h: 26, loc: null, kind: "chest" }
+      ],
+      1: [
+        { id: "t1_1", x: 13, y: 26 }, { id: "t1_2", x: 25.7, y: 49.7 }, { id: "t1_3", x: 50, y: 8.8 },
+        { id: "t1_4", x: 53.8, y: 45.6 }, { id: "t1_5", x: 71.5, y: 15.5 }, { id: "t1_6", x: 73, y: 57.5 },
+        { id: "t1_7", x: 88, y: 71 }, { id: "t1_8", x: 22, y: 82 }
+      ],
+      2: [
+        { id: "t1_9", x: 12, y: 75 }, { id: "t2_1", x: 18, y: 32 }, { id: "t2_2", x: 24.6, y: 53.5 },
+        { id: "t2_3", x: 43, y: 20 }, { id: "t2_4", x: 61, y: 53 }, { id: "t2_5", x: 68.4, y: 17.5 },
+        { id: "t2_6", x: 84, y: 77 }, { id: "t2_7", x: 24, y: 85.7 }, { id: "t2_8", x: 48, y: 84 }
+      ],
+      3: [
+        { id: "t3_1", x: 17, y: 24 }, { id: "t3_2", x: 35.4, y: 64.8 }, { id: "t3_3", x: 35.2, y: 24 },
+        { id: "t3_4", x: 44.5, y: 35 }, { id: "t3_5", x: 59, y: 34 }, { id: "t3_6", x: 70.7, y: 68 },
+        { id: "t3_7", x: 75.2, y: 29.4 }, { id: "t3_8", x: 91.5, y: 21.4 }, { id: "t3_9", x: 14.8, y: 59.8 },
+        { id: "t3_10", x: 41.6, y: 84 }
+      ]
+    };
+
+    const STORAGE_KEY = "newyear_quest_6_math_coords_v1";
+    let coords = loadCoords();
+
+    function loadCoords() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {
+        // ігноруємо помилки доступу до localStorage
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_COORDS));
+    }
+
+    function saveCoords() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(coords));
+      } catch (e) {
+        // ігноруємо помилки доступу до localStorage
+      }
+    }
+
+    /*************************************************************************
+     * 3. СТАН ГРИ
+     *************************************************************************/
+    const state = {
+      studentName: "",
+      studentClass: "6-А",
+      currentScene: "home",
+      unlockedLocs: { 1: true, 2: false, 3: false },
+      chestOpened: false,
+      rebusSolved: false,
+      solvedTasks: new Set(),
+      failedTasks: new Set(),
+      taskAttempts: {},
+      collectedLetters: { 1: [], 2: [], 3: [] },
+      secondsElapsed: 0,
+      timerId: null,
+      emptyClicks: 0,
+      editorMode: false,
+      activeTaskId: null,
+      pendingUnlockTarget: null,
+      finished: false
+    };
+
+    let prevScene = null;
+
+    /*************************************************************************
+     * 4. УТИЛІТИ
+     *************************************************************************/
+    const $ = (id) => document.getElementById(id);
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function isLocationDone(locId) {
+      const locTasks = TASKS.filter((t) => t.loc === locId);
+      return locTasks.every((t) => state.solvedTasks.has(t.id) || state.failedTasks.has(t.id));
+    }
+
+    function createBackgroundSnowflakes() {
+      const box = $("snowflakes");
+      const symbols = ["❄", "❅", "❆", "✦"];
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement("span");
+        el.className = "snowflake";
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.fontSize = (10 + Math.random() * 14) + "px";
+        el.style.animationDuration = (7 + Math.random() * 10) + "s";
+        el.style.animationDelay = (-Math.random() * 12) + "s";
+        box.appendChild(el);
+      }
+    }
+
+    /* Повноекранний снігопад (Canvas) для перемоги */
+    let snowAnimId = null;
+    let snowResizeBound = false;
+    function resizeVictorySnowCanvas() {
+      const canvas = $("victorySnowCanvas");
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function startVictorySnow() {
+      const canvas = $("victorySnowCanvas");
+      if (!canvas) return;
+      canvas.classList.add("active");
+      const ctx = canvas.getContext("2d");
+
+      resizeVictorySnowCanvas();
+      if (!snowResizeBound) {
+        window.addEventListener("resize", resizeVictorySnowCanvas);
+        snowResizeBound = true;
+      }
+
+      const flakes = Array.from({ length: 140 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: 2 + Math.random() * 5,
+        vy: 1.5 + Math.random() * 3.2,
+        vx: -0.8 + Math.random() * 1.6,
+        alpha: 0.55 + Math.random() * 0.45
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const f of flakes) {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+          ctx.fill();
+          f.y += f.vy;
+          f.x += f.vx;
+          if (f.y > canvas.height + 10) {
+            f.y = -10;
+            f.x = Math.random() * canvas.width;
+          }
+          if (f.x > canvas.width + 10) f.x = -10;
+          if (f.x < -10) f.x = canvas.width + 10;
+        }
+        snowAnimId = requestAnimationFrame(draw);
+      }
+      if (snowAnimId) cancelAnimationFrame(snowAnimId);
+      draw();
+    }
+
+    function stopVictorySnow() {
+      if (snowAnimId) {
+        cancelAnimationFrame(snowAnimId);
+        snowAnimId = null;
+      }
+      const canvas = $("victorySnowCanvas");
+      if (canvas) canvas.classList.remove("active");
+    }
+
+    /*************************************************************************
+     * 5. ТАЙМЕР І СТАТИСТИКА
+     *************************************************************************/
+    function startTimer() {
+      stopTimer();
+      state.timerId = setInterval(() => {
+        state.secondsElapsed++;
+        $("timerDisplay").textContent = formatTime(state.secondsElapsed);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function updateTopStats() {
+      const correct = state.solvedTasks.size;
+      const done = state.solvedTasks.size + state.failedTasks.size;
+      $("scoreDisplay").textContent = correct;
+      $("progressDisplay").textContent = `${done} / ${TASKS.length}`;
+    }
+
+    /*************************************************************************
+     * 6. РЕНДЕР СЦЕНИ ТА ІНТЕРАКТИВНИХ ЗОН
+     *************************************************************************/
+    function renderScene(scene) {
+      if (prevScene !== null && prevScene !== scene) {
+        SoundFX.locationChange();
+      }
+      prevScene = scene;
+      state.currentScene = scene;
+      state.emptyClicks = 0;
+
+      const img = $("sceneImg");
+      const fallback = $("imgFallback");
+      const layer = $("hotspotsLayer");
+      layer.innerHTML = "";
+
+      if (scene === "home") {
+        $("appWrap").classList.add("no-sidebar");
+        $("sidebar").style.display = "none";
+        $("sceneTitle").textContent = "🏠 Головна зала — обери двері або скриню";
+        $("sceneHint").textContent = isLocationDone(3)
+          ? "Усі 3 локації пройдено! Натисни на скриню внизу, щоб ввести 3-тє кодове слово."
+          : "Наведи курсор на двері локації, щоб розпочати.";
+        img.src = "1.png";
+        $("fallbackDesc").innerHTML = "Переконайся, що файл <code>1.png</code> лежить поруч із <code>index.html</code>.";
+      } else {
+        const loc = LOCATIONS[scene];
+        $("appWrap").classList.remove("no-sidebar");
+        $("sidebar").style.display = "flex";
+        $("sceneTitle").textContent = `✨ ${loc.name}`;
+        $("sceneHint").textContent = "Знайди всі заховані завдання та збери літери (до 2 спроб на кожне)!";
+        img.src = loc.image;
+        $("fallbackDesc").innerHTML = `Переконайся, що файл <code>${loc.image}</code> лежить поруч із <code>index.html</code>.`;
+        renderSidebar(scene);
+      }
+
+      fallback.style.display = "none";
+      img.style.display = "block";
+      img.onerror = () => {
+        img.style.display = "none";
+        fallback.style.display = "flex";
+      };
+
+      const items = coords[scene] || [];
+      items.forEach((item, idx) => {
+        const el = document.createElement("div");
+        el.dataset.id = item.id;
+
+        if (scene === "home") {
+          if (item.kind === "chest") {
+            const ready = isLocationDone(3) && !state.chestOpened;
+            el.className = "hotspot chest" + (ready ? " ready" : " locked");
+            el.style.left = item.x + "%";
+            el.style.top = item.y + "%";
+            el.style.width = (item.w || 20) + "%";
+            el.style.height = (item.h || 26) + "%";
+            el.innerHTML = `
+              <span class="editor-label">Скриня (${item.x}%, ${item.y}%)</span>
+              <span class="lock-icon">${state.chestOpened ? "🎁" : (ready ? "🔓" : "🔒")}</span>
+              <span class="door-badge">${ready ? "Відкрити скриню (слово 3)" : "Скриня (пройди 3 локації)"}</span>
+            `;
+            el.addEventListener("click", (e) => {
+              if (state.editorMode) return;
+              e.stopPropagation();
+              state.emptyClicks = 0;
+              if (state.chestOpened) {
+                if (state.rebusSolved) {
+                  openVictorySequence();
+                } else {
+                  openRebusModal();
+                }
+              } else if (isLocationDone(3)) {
+                openUnlockModal("chest");
+              } else {
+                showToast("🔒 Спочатку пройди всі 3 локації, щоб отримати літери для скрині!");
+              }
+            });
+          } else {
+            const isUnlocked = Boolean(state.unlockedLocs[item.loc]);
+            const locTasks = TASKS.filter((t) => t.loc === item.loc);
+            const doneCount = locTasks.filter((t) => state.solvedTasks.has(t.id) || state.failedTasks.has(t.id)).length;
+            el.className = "hotspot door" + (isUnlocked ? "" : " locked");
+            el.style.left = item.x + "%";
+            el.style.top = item.y + "%";
+            el.style.width = (item.w || 16) + "%";
+            el.style.height = (item.h || 34) + "%";
+            el.innerHTML = `
+              <span class="editor-label">${item.label} (${item.x}%, ${item.y}%)</span>
+              ${isUnlocked
+                ? `<span class="door-badge">${item.label} (${doneCount}/${locTasks.length})</span>`
+                : `<span class="lock-icon">🔒</span><span class="door-badge">Ввести кодове слово</span>`
+              }
+              ${doneCount === locTasks.length ? `<span class="door-unlocked-tag">✓ Пройдено</span>` : ""}
+            `;
+            el.addEventListener("click", (e) => {
+              if (state.editorMode) return;
+              e.stopPropagation();
+              state.emptyClicks = 0;
+              if (isUnlocked) {
+                renderScene(item.loc);
+              } else {
+                openUnlockModal(`loc_${item.loc}`);
+              }
+            });
+          }
+        } else {
+          const isSolved = state.solvedTasks.has(item.id);
+          const isFailed = state.failedTasks.has(item.id);
+          el.className = "hotspot task" + (isSolved ? " solved" : "") + (isFailed ? " failed" : "");
+          el.style.left = item.x + "%";
+          el.style.top = item.y + "%";
+          el.innerHTML = `<span class="editor-label">#${idx + 1} (${item.x}%, ${item.y}%)</span>`;
+
+          el.addEventListener("click", (e) => {
+            if (state.editorMode) return;
+            e.stopPropagation();
+            state.emptyClicks = 0;
+            if (isSolved) {
+              showToast("✅ Це завдання вже виконано правильно!");
+            } else if (isFailed) {
+              showToast("✗ Обидві спроби вже використано — питання закрите.");
+            } else {
+              openTaskModal(item.id);
+            }
+          });
+        }
+
+        if (TEACHER_MODE) {
+          makeDraggableInEditor(el, scene, item);
+        }
+        layer.appendChild(el);
+      });
+
+      $("sceneStage").classList.toggle("editor-active", state.editorMode);
+    }
+
+    function renderSidebar(locId) {
+      const loc = LOCATIONS[locId];
+      const word = loc.word;
+      const letters = state.collectedLetters[locId];
+      $("sidebarTitle").textContent = `🔤 Літери локації ${locId} (${word.length})`;
+
+      const grid = $("lettersGrid");
+      grid.innerHTML = "";
+      for (let i = 0; i < word.length; i++) {
+        const box = document.createElement("div");
+        const ch = letters[i] || "";
+        box.className = "letter-box" + (ch ? " revealed" : "");
+        box.textContent = ch;
+        grid.appendChild(box);
+      }
+
+      const banner = $("wordStatusBanner");
+      const locTasks = TASKS.filter((t) => t.loc === locId);
+      const answeredCount = locTasks.filter((t) => state.solvedTasks.has(t.id) || state.failedTasks.has(t.id)).length;
+
+      if (answeredCount === locTasks.length) {
+        if (locId < 3) {
+          banner.innerHTML = `✅ Усі завдання локації завершено!<br>Самостійно склади кодове слово із зібраних літер та повернись на головну, щоб відкрити Локацію ${locId + 1}.`;
+        } else {
+          banner.innerHTML = `🎁 Усі 3 локації пройдено!<br>Самостійно склади фінальне слово та повернись на головну, щоб відкрити <strong>скриню</strong>!`;
+        }
+      } else {
+        const collectedCount = letters.filter(Boolean).length;
+        banner.textContent = `Зібрано ${collectedCount} із ${word.length} літер. На кожне завдання є до 2 спроб.`;
+      }
+
+      const list = $("locProgressList");
+      list.innerHTML = "";
+      [1, 2, 3].forEach((id) => {
+        const total = TASKS.filter((t) => t.loc === id).length;
+        const done = TASKS.filter((t) => t.loc === id && (state.solvedTasks.has(t.id) || state.failedTasks.has(t.id))).length;
+        const chip = document.createElement("div");
+        chip.className = "loc-chip" + (done === total ? " done" : "");
+        chip.innerHTML = `<span>Локація ${id}</span><strong>${done}/${total}</strong>`;
+        list.appendChild(chip);
+      });
+    }
+
+    /* 3 кліки по порожньому місцю -> мотивуюче повідомлення */
+    $("sceneStage").addEventListener("click", (e) => {
+      if (state.editorMode) return;
+      if (e.target.closest(".hotspot")) return;
+      state.emptyClicks++;
+      if (state.emptyClicks >= 3) {
+        state.emptyClicks = 0;
+        const msg = MOTIVATION_MESSAGES[Math.floor(Math.random() * MOTIVATION_MESSAGES.length)];
+        showToast(msg);
+      }
+    });
+
+    /* Загальний звук натискання кнопок і зон */
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("#btnToggleSound")) return;
+      if (e.target.closest("button, .hotspot")) {
+        SoundFX.click();
+      }
+    });
+
+    $("btnToggleSound").addEventListener("click", () => {
+      const isMuted = SoundFX.toggleMute();
+      $("btnToggleSound").textContent = isMuted ? "🔇 Без звуку" : "🔊 Звук";
+      if (!isMuted) SoundFX.click();
+    });
+
+    /*************************************************************************
+     * 7. РОЗБЛОКУВАННЯ ДВЕРЕЙ І СКРИНІ (submitCodeword / openChest)
+     *************************************************************************/
+    function openUnlockModal(target) {
+      state.pendingUnlockTarget = target;
+      const fb = $("unlockFeedback");
+      fb.className = "feedback-box";
+      fb.textContent = "";
+      $("codeInput").value = "";
+
+      if (target === "chest") {
+        $("unlockTitle").textContent = "🎁 Відкрити новорічну скриню";
+        $("unlockSubtitle").textContent = `Введи третє кодове слово, складене з літер Локації 3 (${CHEST_CODE.length} літер).`;
+      } else {
+        const locId = Number(target.split("_")[1]);
+        $("unlockTitle").textContent = "🔒 Двері замкнено";
+        $("unlockSubtitle").textContent = LOCATIONS[locId].unlockHint;
+      }
+
+      SoundFX.transition();
+      $("unlockModal").classList.add("open");
+      setTimeout(() => $("codeInput").focus(), 120);
+    }
+
+    function openChest() {
+      state.chestOpened = true;
+      $("unlockModal").classList.remove("open");
+      SoundFX.unlock();
+      renderScene("home");
+      if (state.rebusSolved) {
+        openVictorySequence();
+      } else {
+        openRebusModal();
+      }
+    }
+
+    function openRebusModal() {
+      const fb = $("rebusFeedback");
+      fb.className = "feedback-box";
+      fb.textContent = "";
+
+      const img = $("rebusImg");
+      const fallback = $("rebusImgFallback");
+      img.style.display = "inline-block";
+      fallback.style.display = "none";
+      img.onerror = () => {
+        img.style.display = "none";
+        fallback.style.display = "block";
+      };
+
+      const container = $("rebusInputs");
+      container.innerHTML = "";
+
+      const inputs = REBUS_WORDS.map((word, idx) => {
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.className = "rebus-word-input";
+        inp.autocomplete = "off";
+        inp.spellcheck = false;
+        inp.dataset.index = String(idx);
+        inp.setAttribute("aria-label", `Слово ${idx + 1}`);
+        // Ширина поля під кількість літер, без відображення самої кількості
+        inp.style.width = `${Math.max(46, word.length * 18 + 20)}px`;
+
+        inp.addEventListener("input", () => {
+          const val = inp.value;
+          if (val.length > word.length) {
+            const keep = val.slice(0, word.length);
+            const overflow = val.slice(word.length);
+            inp.value = keep;
+            const nextInp = inputs[idx + 1];
+            if (nextInp) {
+              nextInp.focus();
+              nextInp.value = (overflow + nextInp.value).slice(0, REBUS_WORDS[idx + 1].length);
+              // ставимо курсор у кінець перенесених символів
+              const pos = nextInp.value.length;
+              nextInp.setSelectionRange(pos, pos);
+            }
+          }
+        });
+
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "Backspace" && inp.value.length === 0 && idx > 0) {
+            e.preventDefault();
+            inputs[idx - 1].focus();
+          } else if (e.key === "Enter") {
+            submitRebus();
+          }
+        });
+
+        container.appendChild(inp);
+        return inp;
+      });
+
+      SoundFX.transition();
+      $("rebusModal").classList.add("open");
+      setTimeout(() => {
+        if (inputs[0]) inputs[0].focus();
+      }, 120);
+    }
+
+    function submitRebus() {
+      const inputs = Array.from(document.querySelectorAll("#rebusInputs .rebus-word-input"));
+      const enteredWords = inputs.map((inp) => inp.value.trim().toUpperCase());
+      const fb = $("rebusFeedback");
+
+      const allCorrect =
+        enteredWords.length === REBUS_WORDS.length &&
+        REBUS_WORDS.every((word, idx) => enteredWords[idx] === word);
+
+      if (allCorrect) {
+        state.rebusSolved = true;
+        fb.className = "feedback-box ok";
+        fb.textContent = "🎉 Чудово! Ребус розгадано правильно!";
+        SoundFX.correct();
+        setTimeout(() => {
+          $("rebusModal").classList.remove("open");
+          openVictorySequence();
+        }, 700);
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "❌ Поки що не зовсім точно. Перевір слова у полях і спробуй ще раз!";
+        SoundFX.wrong();
+      }
+    }
+
+    $("btnSubmitRebus").addEventListener("click", submitRebus);
+    $("btnCloseRebus").addEventListener("click", () => {
+      $("rebusModal").classList.remove("open");
+    });
+
+    function submitCodeword() {
+      const target = state.pendingUnlockTarget;
+      if (!target) return;
+
+      const entered = $("codeInput").value.trim().toUpperCase();
+      const fb = $("unlockFeedback");
+
+      if (target === "chest") {
+        if (entered === CHEST_CODE) {
+          fb.className = "feedback-box ok";
+          fb.textContent = "✨ Слово правильне! Скриня відчиняється...";
+          SoundFX.unlock();
+          setTimeout(() => {
+            openChest();
+          }, 650);
+        } else {
+          fb.className = "feedback-box err";
+          fb.textContent = "❌ Неправильне слово. Перевір літери, зібрані на Локації 3!";
+          SoundFX.wrong();
+        }
+        return;
+      }
+
+      const locId = Number(target.split("_")[1]);
+      const expected = LOCATIONS[locId].unlockCode.toUpperCase();
+
+      if (entered === expected) {
+        state.unlockedLocs[locId] = true;
+        fb.className = "feedback-box ok";
+        fb.textContent = "✅ Кодове слово правильне! Двері відчинено!";
+        SoundFX.unlock();
+        setTimeout(() => {
+          $("unlockModal").classList.remove("open");
+          renderScene(locId);
+        }, 650);
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "❌ Неправильне слово. Перевір літери попередньої локації!";
+        SoundFX.wrong();
+      }
+    }
+
+    $("btnSubmitCode").addEventListener("click", submitCodeword);
+    $("btnCancelUnlock").addEventListener("click", () => {
+      $("unlockModal").classList.remove("open");
+    });
+    $("codeInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") submitCodeword();
+    });
+
+    /*************************************************************************
+     * 8. ЗАВДАННЯ (ДО 2 СПРОБ НА КОЖНЕ, ПРИ 2-Й ПОМИЛЦІ — ЗАКРИВАЄТЬСЯ)
+     *************************************************************************/
+    function openTaskModal(taskId) {
+      const task = TASKS.find((t) => t.id === taskId);
+      if (!task) return;
+      state.activeTaskId = taskId;
+
+      if (!state.taskAttempts) state.taskAttempts = {};
+      const usedAttempts = state.taskAttempts[task.id] || 0;
+      const leftAttempts = Math.max(0, 2 - usedAttempts);
+
+      $("taskLocationBadge").textContent = LOCATIONS[task.loc].name;
+      $("taskLevelBadge").textContent = `Рівень: ${task.level} • Спроб: ${leftAttempts} з 2`;
+      $("taskQuestion").innerHTML = task.q;
+
+      const svgWrap = $("taskSvgWrap");
+      if (task.svg) {
+        svgWrap.innerHTML = task.svg;
+        svgWrap.style.display = "flex";
+      } else {
+        svgWrap.style.display = "none";
+        svgWrap.innerHTML = "";
+      }
+
+      const fb = $("taskFeedback");
+      fb.className = "feedback-box";
+      fb.textContent = "";
+
+      const optsGrid = $("optionsGrid");
+      optsGrid.innerHTML = `
+        <div class="form-group" style="margin-bottom:8px;">
+          <label for="taskAnswerInput">Твоя відповідь (${task.hint || "введи значення"}):</label>
+          <input type="text" id="taskAnswerInput" autocomplete="off" placeholder="${task.hint || "Введи відповідь..."}" />
+        </div>
+        <button class="btn btn-orange" id="btnSubmitAnswer" type="button">Перевірити (спроб: ${leftAttempts} з 2)</button>
+      `;
+
+      const input = $("taskAnswerInput");
+      const btn = $("btnSubmitAnswer");
+      const submit = () => handleAnswer(task, btn, input.value);
+
+      btn.addEventListener("click", submit);
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") submit();
+      });
+
+      SoundFX.transition();
+      $("taskModal").classList.add("open");
+      setTimeout(() => input.focus(), 100);
+    }
+
+    function normalizeAnswer(str) {
+      return String(str || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[−–—]/g, "-")
+        .replace(/≠|<>|!=/g, "!=")
+        .replace(/[·×*]/g, "*")
+        .replace(/і/g, "i")
+        .replace(/³/g, "^3")
+        .replace(/²/g, "^2")
+        .replace(/\s+/g, "");
+    }
+
+    function handleAnswer(task, btn, chosen) {
+      if (state.solvedTasks.has(task.id) || state.failedTasks.has(task.id)) return;
+
+      const input = $("taskAnswerInput");
+      const expectedList = Array.isArray(task.accept)
+        ? task.accept
+        : (task.answer ? [task.answer] : []);
+
+      const normChosen = normalizeAnswer(chosen);
+      const isCorrect = expectedList.some((a) => normalizeAnswer(a) === normChosen);
+      const fb = $("taskFeedback");
+
+      if (isCorrect) {
+        if (input) input.disabled = true;
+        if (btn) btn.disabled = true;
+
+        state.solvedTasks.add(task.id);
+
+        const locWord = LOCATIONS[task.loc].word;
+        const locTasks = TASKS.filter((t) => t.loc === task.loc);
+        const letterIndex = locTasks.findIndex((t) => t.id === task.id);
+        const newLetter = locWord[letterIndex] || "";
+        state.collectedLetters[task.loc][letterIndex] = newLetter;
+
+        fb.className = "feedback-box ok";
+        fb.textContent = `🎉 Правильно! +1 бал. Ти отримав(-ла) літеру: «${newLetter}»`;
+        SoundFX.correct();
+
+        updateTopStats();
+        renderScene(state.currentScene);
+
+        setTimeout(() => {
+          $("taskModal").classList.remove("open");
+          if (isLocationDone(task.loc)) {
+            if (task.loc < 3) {
+              showToast(`🔎 Локацію ${task.loc} завершено! Склади кодове слово із зібраних літер.`);
+            } else {
+              showToast("🎁 Усі 3 локації пройдено! Повернись на головну та відкрий скриню!");
+            }
+          }
+        }, 1100);
+        return;
+      }
+
+      if (!state.taskAttempts) state.taskAttempts = {};
+      const attempts = (state.taskAttempts[task.id] || 0) + 1;
+      state.taskAttempts[task.id] = attempts;
+      SoundFX.wrong();
+
+      if (attempts < 2) {
+        const left = 2 - attempts;
+        $("taskLevelBadge").textContent = `Рівень: ${task.level} • Спроб: ${left} з 2`;
+        fb.className = "feedback-box err";
+        fb.textContent = `❌ Неправильно! Залишилась ще ${left} спроба — перевір обчислення і спробуй ще раз.`;
+        if (btn) btn.textContent = `Перевірити (спроб: ${left} з 2)`;
+        if (input) {
+          input.disabled = false;
+          input.focus();
+          input.select();
+        }
+        return;
+      }
+
+      if (input) input.disabled = true;
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Спроби вичерпано (0 з 2)";
+      }
+
+      state.failedTasks.add(task.id);
+      fb.className = "feedback-box err";
+      fb.textContent = "✗ Обидві спроби використано — питання закрите, літеру не отримано.";
+
+      updateTopStats();
+      renderScene(state.currentScene);
+
+      setTimeout(() => {
+        $("taskModal").classList.remove("open");
+        if (isLocationDone(task.loc)) {
+          if (task.loc < 3) {
+            showToast(`🔎 Локацію ${task.loc} завершено! Склади кодове слово із зібраних літер.`);
+          } else {
+            showToast("🎁 Усі 3 локації пройдено! Повернись на головну та відкрий скриню!");
+          }
+        }
+      }, 1100);
+    }
+
+    document.querySelectorAll("#regModal input").forEach((input) => {
+      const originalPlaceholder = input.placeholder;
+      input.addEventListener("focus", () => {
+        input.dataset.placeholder = originalPlaceholder;
+        input.placeholder = "";
+      });
+      input.addEventListener("blur", () => {
+        if (!input.value.trim()) {
+          input.placeholder = input.dataset.placeholder || originalPlaceholder;
+        }
+      });
+    });
+
+    $("btnCloseTask").addEventListener("click", () => {
+      $("taskModal").classList.remove("open");
+    });
+
+    /*************************************************************************
+     * 9. РЕЖИМ ВЧИТЕЛЯ (ПОВНІСТЮ ПРИХОВАНИЙ ДЛЯ УЧНІВ, ЛИШЕ ?teacher=1)
+     *************************************************************************/
+    function toggleEditor() {
+      if (!TEACHER_MODE) return;
+      state.editorMode = !state.editorMode;
+      $("btnToggleEditor").classList.toggle("btn-editor-active", state.editorMode);
+      $("editorPanel").classList.toggle("visible", state.editorMode);
+      $("sceneStage").classList.toggle("editor-active", state.editorMode);
+      if (state.editorMode) {
+        showToast("🛠 Режим налаштування точок увімкнено.");
+      }
+    }
+
+    if (TEACHER_MODE) {
+      $("btnToggleEditor").style.display = "inline-flex";
+      $("btnToggleEditor").addEventListener("click", toggleEditor);
+      $("btnCloseEditor").addEventListener("click", toggleEditor);
+      document.addEventListener("keydown", (e) => {
+        const tag = e.target && e.target.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (e.key.toLowerCase() === "e" || e.key.toLowerCase() === "у") {
+          toggleEditor();
+        }
+      });
+
+      $("btnCopyCoords").addEventListener("click", () => {
+        const json = JSON.stringify(coords, null, 2);
+        const ta = document.createElement("textarea");
+        ta.value = json;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("📋 JSON координат скопійовано!");
+        } catch (err) {
+          showToast("Не вдалося скопіювати автоматично.");
+        }
+        document.body.removeChild(ta);
+      });
+
+      $("btnResetCoords").addEventListener("click", () => {
+        coords = JSON.parse(JSON.stringify(DEFAULT_COORDS));
+        saveCoords();
+        renderScene(state.currentScene);
+        showToast("↩ Координати скинуто.");
+      });
+    }
+
+    function makeDraggableInEditor(el, scene, item) {
+      let dragging = false;
+
+      const onStart = (e) => {
+        if (!state.editorMode) return;
+        e.preventDefault();
+        e.stopPropagation();
+        dragging = true;
+      };
+      const onMove = (e) => {
+        if (!dragging || !state.editorMode) return;
+        const rect = $("sceneStage").getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const x = Math.max(2, Math.min(98, Math.round(((clientX - rect.left) / rect.width) * 1000) / 10));
+        const y = Math.max(2, Math.min(98, Math.round(((clientY - rect.top) / rect.height) * 1000) / 10));
+        item.x = x;
+        item.y = y;
+        el.style.left = x + "%";
+        el.style.top = y + "%";
+        const lbl = el.querySelector(".editor-label");
+        if (lbl) lbl.textContent = `${item.label || item.id} (${x}%, ${y}%)`;
+      };
+      const onEnd = () => {
+        if (dragging) {
+          dragging = false;
+          saveCoords();
+        }
+      };
+
+      el.addEventListener("mousedown", onStart);
+      el.addEventListener("touchstart", onStart, { passive: false });
+      window.addEventListener("mousemove", onMove);
+      window.addEventListener("touchmove", onMove, { passive: false });
+      window.addEventListener("mouseup", onEnd);
+      window.addEventListener("touchend", onEnd);
+    }
+
+    /*************************************************************************
+     * 10. РЕЄСТРАЦІЯ, ПЕРЕМОГА, ДОСТРОКОВЕ ЗАВЕРШЕННЯ ТА РЕЗУЛЬТАТИ
+     *************************************************************************/
+    $("btnStartGame").addEventListener("click", () => {
+      const name = $("studentName").value.trim();
+      const cls = $("studentClass").value.trim() || "6 клас";
+      if (!name) {
+        $("regError").style.display = "block";
+        SoundFX.wrong();
+        return;
+      }
+      $("regError").style.display = "none";
+      state.studentName = name;
+      state.studentClass = cls;
+      $("regModal").classList.remove("open");
+      SoundFX.transition();
+      startTimer();
+      renderScene("home");
+    });
+
+    $("btnBackHome").addEventListener("click", () => renderScene("home"));
+
+    $("btnFinishEarly").addEventListener("click", () => {
+      SoundFX.transition();
+      $("confirmExitModal").classList.add("open");
+    });
+    $("btnConfirmExitNo").addEventListener("click", () => {
+      $("confirmExitModal").classList.remove("open");
+    });
+    $("btnConfirmExitYes").addEventListener("click", () => {
+      $("confirmExitModal").classList.remove("open");
+      finishGame(true);
+    });
+
+    function openVictorySequence() {
+      stopTimer();
+      startVictorySnow();
+      SoundFX.victory();
+      $("victoryText").textContent = `${state.studentName}, ти успішно відкрив(-ла) чарівну новорічну скриню та розгадав(-ла) усі математичні таємниці 6 класу!`;
+      $("victoryModal").classList.add("open");
+    }
+
+    $("btnShowResults").addEventListener("click", () => {
+      $("victoryModal").classList.remove("open");
+      finishGame(false);
+    });
+
+    function finishGame(isEarly) {
+      state.finished = true;
+      stopTimer();
+
+      const correct = state.solvedTasks.size;
+      const total = TASKS.length;
+      const grade = correct === 0 ? 0 : Math.max(1, Math.round((correct / total) * 12));
+
+      $("resultHeading").textContent = isEarly
+        ? "📊 Результати (дострокове завершення)"
+        : "🏆 Сертифікат переможця новорічного квесту!";
+      $("resultStudentInfo").textContent = `${state.studentName} • ${state.studentClass}`;
+      $("resultGrade").textContent = grade;
+      $("resultScore").textContent = `${correct} / ${total}`;
+      $("resultTime").textContent = formatTime(state.secondsElapsed);
+
+      const statusHtml = [1, 2, 3].map((id) => {
+        const w = LOCATIONS[id].word;
+        const collected = state.collectedLetters[id].filter(Boolean).length;
+        return `<div><strong>Локація ${id}:</strong> зібрано ${collected} із ${w.length} літер</div>`;
+      }).join("");
+      $("codesSummary").innerHTML = statusHtml;
+
+      SoundFX.transition();
+      $("resultModal").classList.add("open");
+    }
+
+    $("btnRestartGame").addEventListener("click", () => {
+      stopVictorySnow();
+      state.currentScene = "home";
+      state.unlockedLocs = { 1: true, 2: false, 3: false };
+      state.chestOpened = false;
+      state.rebusSolved = false;
+      state.solvedTasks.clear();
+      state.failedTasks.clear();
+      state.taskAttempts = {};
+      state.collectedLetters = { 1: [], 2: [], 3: [] };
+      state.secondsElapsed = 0;
+      state.emptyClicks = 0;
+      state.finished = false;
+      prevScene = null;
+
+      $("timerDisplay").textContent = "00:00";
+      updateTopStats();
+      $("resultModal").classList.remove("open");
+      startTimer();
+      renderScene("home");
+    });
+
+    // Запуск
+    createBackgroundSnowflakes();
+    updateTopStats();
+    renderScene("home");
+  </script>
+</body>
+</html>
